@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propiedades periódicas — Simulación interactiva</title>
+    <!-- Página pública de esta simulación: simulaciencia.es. Esta dirección (github.io) es la que carga la web dentro de un iframe; la canónica evita que los buscadores la indexen como página aparte. -->
+    <meta name="description" content="Radio atómico, radio iónico, energía de ionización, afinidad electrónica y electronegatividad: no solo cómo varían en la tabla periódica, sino por qué. Carga nuclear efectiva (Slater), apantallamiento y energías medidas.">
+    <link rel="canonical" href="https://simulaciencia.es/simulaciones/propiedades-periodicas/">
+    <script src="js/i18n.js"></script>
+    <script src="js/vendor/p5.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/estilo-juego.css">
+    <link rel="stylesheet" href="css/escena-comun.css">
+    <link rel="stylesheet" href="css/escena.css?v=1">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="js/estadisticas.js" data-sim="sim-propiedades-periodicas"></script>
+    <!-- Sello simulaciencia.es: en escritorio, js/escena.js lo gira en vertical a la derecha de la escena; en móvil queda abajo -->
+    <script src="js/sello.js" data-contenedor="main.simulation-panel" data-esquina="br" data-margen-derecho="14"></script>
+</head>
+<body class="modo-radio">
+    <!-- Tema guardado, antes de pintar: Pizarra (oscuro) por defecto; ?tema=simulaciencia|claro|oscuro|contraste manda -->
+    <script>(function(){var t=null;try{t=localStorage.getItem('sim-propiedades-tema');}catch(e){}var q={simulaciencia:'marca',marca:'marca',claro:'light',contraste:'contrast',oscuro:'dark'}[new URLSearchParams(location.search).get('tema')];if(q)t=q;var c=document.body.classList;if(t==='marca')c.add('theme-light','theme-marca');else if(t==='light'||t==='contrast')c.add('theme-'+t);})();</script>
+
+    <!-- ── CABECERA COMÚN ─────────────────────────────────────── -->
+    <header class="barra-sup">
+        <div class="marca-sim">
+            <svg class="header-icon-svg" width="42" height="42" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="ic-e" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff6c8"/><stop offset=".45" stop-color="#ffd84a"/><stop offset="1" stop-color="#c98f00"/></radialGradient></defs><rect x="1.2" y="1.2" width="37.6" height="37.6" rx="11" fill="#1f5d8c" stroke="#071a2b" stroke-width="2.4"/><rect x="7" y="11" width="7" height="22" rx="2" fill="#cfdceb" stroke="#071a2b" stroke-width="1.3"/><rect x="16" y="18" width="7" height="15" rx="2" fill="#cfdceb" stroke="#071a2b" stroke-width="1.3"/><rect x="25" y="25" width="7" height="8" rx="2" fill="#cfdceb" stroke="#071a2b" stroke-width="1.3"/><circle cx="31.5" cy="11" r="4.6" fill="url(#ic-e)" stroke="#071a2b" stroke-width="1.4"/></svg>
+            <h1>Propiedades periódicas</h1>
+        </div>
+        <div class="carril modos" role="tablist" aria-label="Propiedad">
+            <button type="button" class="carril-btn" data-modo="radio" role="tab" aria-selected="true">Radio atómico</button>
+            <button type="button" class="carril-btn" data-modo="ion" role="tab" aria-selected="false">Radio iónico</button>
+            <button type="button" class="carril-btn" data-modo="ei" role="tab" aria-selected="false">Ionización</button>
+            <button type="button" class="carril-btn" data-modo="ae" role="tab" aria-selected="false">Afinidad</button>
+            <button type="button" class="carril-btn" data-modo="en" role="tab" aria-selected="false">Electronegatividad</button>
+        </div>
+        <div class="botones-sup">
+            <button id="btn-enlace" type="button" class="boton-suelto boton-redondo" aria-expanded="false" title="Copia un enlace que abre la simulación tal como está ahora" aria-label="Enlace para clase"><span aria-hidden="true">🔗</span></button>
+            <button id="btn-ayuda" type="button" class="boton-suelto boton-redondo" aria-expanded="false" aria-controls="panel-ayuda" title="Cómo leer la escena" aria-label="Cómo leer la escena">?</button>
+            <button id="btn-retos" type="button" class="boton-suelto boton-retos" aria-expanded="false" aria-controls="panel-retos"><span aria-hidden="true">★</span> <span class="btn-retos-txt">Retos</span></button>
+            <button id="theme-btn" class="theme-btn" title="Ajustes" aria-label="Ajustes" aria-expanded="false">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58
+                    c0.18-0.14,0.23-0.41,0.12-0.61l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96
+                    c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41h-3.84
+                    c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33
+                    c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58
+                    C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58c-0.18,0.14-0.23,0.41-0.12,0.61
+                    l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94
+                    l0.36,2.54c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54
+                    c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32
+                    c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z
+                    M12,15.6c-1.98,0-3.6-1.62-3.6-3.6s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+                </svg>
+            </button>
+            <div id="theme-panel" class="theme-panel" aria-hidden="true">
+                <label class="check-row" for="check-pantalla">
+                    <input type="checkbox" id="check-pantalla">
+                    <span>Pantalla completa</span>
+                </label>
+                <p class="theme-panel-title">Tema visual</p>
+                <div class="theme-options">
+                    <button class="theme-opt" data-theme="marca">
+                        <span class="theme-swatch marca-swatch"></span>SimulaCiencia
+                    </button>
+                    <button class="theme-opt active" data-theme="dark">
+                        <span class="theme-swatch dark-swatch"></span>Oscuro
+                    </button>
+                    <button class="theme-opt" data-theme="light">
+                        <span class="theme-swatch light-swatch"></span>Claro
+                    </button>
+                    <button class="theme-opt" data-theme="contrast">
+                        <span class="theme-swatch contrast-swatch"></span>Alto contraste
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── FILA DE CONTEXTO: comparar con · frase · acción ── -->
+    <div class="barra-sus">
+        <span class="barra-sus-label" id="lab-cmp">Comparar con</span>
+        <div class="carril comparar" role="radiogroup" aria-labelledby="lab-cmp">
+            <button type="button" class="carril-btn" data-cmp-i="0" role="radio" aria-checked="false">→ periodo</button>
+            <button type="button" class="carril-btn" data-cmp-i="1" role="radio" aria-checked="true">↓ grupo</button>
+            <button type="button" class="carril-btn" data-cmp-i="2" role="radio" aria-checked="false">ninguno</button>
+        </div>
+        <p id="frase" class="sus-info" aria-live="off"></p>
+        <div class="acciones-sim">
+            <button id="btn-accion" type="button" class="boton-suelto boton-accion"><span class="txt-accion">▶ Recorrer el grupo</span></button>
+            <button type="button" class="boton-suelto boton-redondo solo-movil-b" data-reenvia="btn-ayuda" aria-label="Cómo leer la escena">?</button>
+            <button type="button" class="boton-suelto boton-redondo solo-movil-b boton-retos" data-reenvia="btn-retos" aria-label="Retos"><span aria-hidden="true">★</span></button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <main class="simulation-panel">
+            <div id="escena" class="escena">
+                <div id="canvas-container"></div>
+                <!-- La tabla periódica como rejilla de botones sobre el lienzo (teclado, ratón y toque) -->
+                <div id="rejilla" class="rejilla" role="group" aria-label="Tabla periódica: elige un elemento"></div>
+                <!-- Ionización: los niveles de la escalera son botones (elegir un electrón interior) -->
+                <div id="niveles" class="niveles-ei" role="group" aria-label="Niveles de la escalera de energía: elige de qué nivel sale el electrón"></div>
+                <button type="button" id="btn-ampliar" class="boton-zoom" aria-pressed="false" aria-label="Ampliar la gráfica" title="Ampliar la gráfica">⤢</button>
+            </div>
+            <div id="anuncio" class="sr-only" aria-live="polite"></div>
+        </main>
+    </div>
+
+    <!-- ── CÓMO LEER LA ESCENA (?) ── -->
+    <div id="panel-ayuda" class="panel-flotante panel-ayuda" hidden>
+        <div class="panel-cab"><h2>Cómo leer la escena</h2><button type="button" class="boton-cerrar" data-cerrar="panel-ayuda" aria-label="Cerrar">✕</button></div>
+        <p>Cada propiedad se explica con dos cosas: <strong>a qué distancia está el electrón</strong> (su nivel) y <strong>con cuánta carga lo atrae el núcleo</strong> después de descontar lo que tapan los demás electrones. Esa carga es la <strong>carga nuclear efectiva</strong>, Z<sub>ef</sub> = Z − S.</p>
+        <ul class="key-ideas">
+            <li><strong>Los átomos:</strong> a la izquierda, dos átomos cortados por la mitad y a la misma escala. Las coronas son los niveles con electrones, con los colores de Configuración electrónica (1 rojo, 2 naranja, 3 verde, 4 azul, 5 violeta, 6 rosa). Los puntos son los electrones externos, pero <strong>no son órbitas</strong>: el electrón está repartido en una nube. Las capas internas se dibujan como una esfera.</li>
+            <li><strong>La cuenta de la carga:</strong> debajo de cada átomo, un bloque por protón y, encima, lo que apantalla cada electrón, con su ancho real según las reglas de Slater: para un electrón s o p, 1 los de niveles más internos, 0,85 los del nivel justo debajo y solo 0,35 los del mismo nivel (rayados; 0,30 en el 1s). Para un electrón d, todos los de dentro tapan 1. Lo que queda sin tapar es Z<sub>ef</sub>.</li>
+            <li><strong>Lo que hace variar la energía:</strong> más protones con el mismo nivel (a lo largo de un periodo) → más Z<sub>ef</sub> → electrón más atraído. Un nivel más (al bajar en un grupo) → el electrón está más lejos y apenas cambia Z<sub>ef</sub>. Los electrones del mismo nivel <strong>casi no apantallan</strong>: por eso el periodo «gana» la carga.</li>
+            <li><strong>Radio atómico</strong> calculado (Clementi y Raimondi, 1967), el mismo que el visor de Configuración electrónica. <strong>Radio iónico</strong>: Shannon (1976), coordinación 6; en este modo el átomo neutro se dibuja con su <strong>radio covalente</strong> (Cordero, 2008), porque se miden de forma parecida y no hay que mezclar radios calculados con radios de cristal.</li>
+            <li><strong>Energías siempre medidas:</strong> ionización del NIST; electrones interiores, energías de enlace del X-Ray Data Booklet (medidas en el sólido, por eso son aproximadas). El modelo de Slater <strong>explica</strong> la tendencia, pero no se usa para calcular energías.</li>
+            <li><strong>Escala de la escalera comprimida:</strong> las energías de los niveles interiores son tan grandes que la escalera no está a escala; los números sí son los medidos.</li>
+            <li><strong>Afinidad electrónica:</strong> se da como energía liberada al captar un electrón (positiva si se libera), con ΔH al lado con su signo. Si el anión no es estable (gases nobles, Be, Mg, N, Zn…), la escena lo marca y no da valor.</li>
+            <li><strong>Electronegatividad de Pauling</strong>, sin unidades. Hay otras escalas: Mulliken (media de la energía de ionización y la afinidad) y Allred-Rochow (Z<sub>ef</sub> / r²). Las tres dan la misma tendencia. Los gases nobles ligeros no forman enlaces y no tienen valor.</li>
+            <li><strong>Excepciones</strong> (marcadas con un punto en la gráfica): B frente a Be, O frente a N, Ga frente a Zn, etc. Son un <strong>límite del modelo de Slater</strong>, que no distingue un electrón p de uno s del mismo nivel ni la repulsión entre dos electrones en el mismo orbital. La escena lo dice en el panel.</li>
+            <li><strong>Lantánidos y actínidos</strong> no se pueden elegir (H–Rn sin el bloque f).</li>
+        </ul>
+        <div class="card piensa">
+            <h3>Piensa y comprueba</h3>
+            <details><summary>Si el cloro tiene 17 protones y el sodio 11, ¿por qué el cloro es más pequeño si tiene más electrones?</summary><p>Los electrones que se añaden a lo largo del periodo van al mismo nivel (el 3) y se tapan muy poco entre sí (0,35 cada uno). Cada protón nuevo atrae más de lo que tapa el electrón nuevo: Z<sub>ef</sub> sube de 2,2 a 6,1 y el nivel 3 se encoge.</p></details>
+            <details><summary>¿Por qué el potasio es mayor que el sodio si tiene 8 protones más?</summary><p>Los 8 protones de más quedan tapados casi del todo por los 8 electrones del nivel 3, que están por dentro: Z<sub>ef</sub> es 2,2 en los dos. Pero el electrón externo del potasio está en el nivel 4, más lejos.</p></details>
+            <details><summary>¿Por qué cuesta unas 6 veces más arrancar un electrón 2p del sodio que el 3s?</summary><p>Está un nivel más cerca del núcleo y lo tapan muchos menos electrones: Z<sub>ef</sub> = 6,85 frente a 2,2. Compruébalo en Ionización tocando el nivel 2p de la escalera.</p></details>
+            <details><summary>Na⁺, Ne y F⁻ tienen 10 electrones. ¿Por qué no miden lo mismo?</summary><p>Los electrones son los mismos, pero no los protones: 11, 10 y 9. Con más protones, la misma nube se aprieta más. Recorre la serie isoelectrónica en Radio iónico.</p></details>
+        </div>
+    </div>
+
+    <!-- ── RETOS (ocultos por defecto) ──────────────────── -->
+    <aside id="panel-retos" class="panel-retos" hidden aria-labelledby="titulo-retos">
+        <div class="panel-cab"><h2 id="titulo-retos">Retos <small id="retos-modo" class="retos-modo"></small></h2><button type="button" class="boton-cerrar" data-cerrar="panel-retos" aria-label="Cerrar">✕</button></div>
+        <ol id="lista-retos" class="lista-retos"></ol>
+        <p class="nota">Se guardan en este navegador, sin enviar nada a ningún sitio.</p>
+        <div class="retos-botones">
+            <button type="button" id="btn-borrar" class="boton-suelto boton-peligro">↺ Borrar lo conseguido</button>
+        </div>
+        <div id="confirmar-borrar" class="confirmar" hidden>
+            <p>¿Borrar los retos conseguidos en este navegador?</p>
+            <div class="retos-botones">
+                <button type="button" id="btn-borrar-si" class="boton-suelto boton-peligro">Sí, borrar</button>
+                <button type="button" id="btn-borrar-no" class="boton-suelto">Cancelar</button>
+            </div>
+        </div>
+    </aside>
+
+    <script src="js/escena-comun.js"></script>
+    <script src="js/arranque-comun.js"></script>
+    <script src="js/dibujo-comun.js"></script>
+    <script src="js/parametros.js"></script>
+    <script src="js/retos-comun.js"></script>
+    <script src="js/retos.js?v=1"></script>
+    <script src="js/datos.js?v=1"></script>
+    <script src="js/dibujo.js?v=1"></script>
+    <script src="js/quimica.js?v=1"></script>
+    <script src="js/escena.js?v=1"></script>
+</body>
+</html>
