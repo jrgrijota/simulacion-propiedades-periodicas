@@ -85,17 +85,17 @@ function retEscritorio() {
     };
 }
 function retMovil() {
-    const gra = { x: 0, y: 1612, w: 370, h: 280 };
+    const gra = { x: 0, y: 1692, w: 370, h: 280 };
     return {
-        movil: true, W: 370, H: 1892,
-        at: { x: 0, y: 0, w: 370, h: 572 }, mid: { x: 0, y: 588, w: 370, h: 380 }, pan: { x: 0, y: 984, w: 370, h: 338 },
-        tab: { x: 0, y: 1338, w: 370, h: 258 }, gra, graN: gra, graG: { x: 0, y: 1338, w: 370, h: 554 },
+        movil: true, W: 370, H: 1972,
+        at: { x: 0, y: 0, w: 370, h: 652 }, mid: { x: 0, y: 668, w: 370, h: 380 }, pan: { x: 0, y: 1064, w: 370, h: 338 },
+        tab: { x: 0, y: 1418, w: 370, h: 258 }, gra, graN: gra, graG: { x: 0, y: 1418, w: 370, h: 554 },
     };
 }
 // Paneles de los dos átomos dentro de la tarjeta
 function panelesAtomo() {
     const r = LAY.at;
-    if (!LAY.movil) return [0, 1].map(i => ({ x: r.x + i * 300, w: 300, cx: r.x + i * 300 + 150, cy: r.y + 204, Rlim: 110, yCab: r.y + 62, yRegla: r.y + 324 }));
+    if (!LAY.movil) return [0, 1].map(i => ({ x: r.x + i * 300, w: 300, cx: r.x + i * 300 + 150, cy: r.y + 180, Rlim: 92, yCab: r.y + 62, yRegla: r.y + 284 }));
     return [0, 1].map(i => ({ x: r.x + i * 185, w: 185, cx: r.x + i * 185 + 92, cy: r.y + 214, Rlim: 76, yCab: r.y + 86, yRegla: r.y + 318 }));
 }
 
@@ -300,8 +300,8 @@ function dibujarAtomos(comp) {
     else T(Math.max(r.x + 188, r.x + 32 + ancho('El átomo por dentro', 18)), r.y + 32, comp.sub, { fs: 14.5, c: k.mut, sys: true });
     const PS = panelesAtomo(), sc = escalaAtomos(comp);
     // ventanas oscuras de los temas claros
-    PS.forEach((P, i) => { if (i === 0 || comp.der) ventana(P.x + 10, r.y + (m ? 112 : 92), P.w - 20, m ? 222 : 240); });
-    if (comp.der) forma(`M${r.x + (m ? 185 : 300)} ${r.y + (m ? 70 : 46)}V${r.y + (m ? 330 : 340)}`, { s: THEME.cardEdge, sw: 1.5, dash: [4, 5] });
+    PS.forEach((P, i) => { if (i === 0 || comp.der) ventana(P.x + 10, r.y + (m ? 112 : 88), P.w - 20, m ? 222 : 204); });
+    if (comp.der) forma(`M${r.x + (m ? 185 : 300)} ${r.y + (m ? 70 : 46)}V${r.y + (m ? 330 : 294)}`, { s: THEME.cardEdge, sw: 1.5, dash: [4, 5] });
     const pos0 = dibujarUnAtomo(PS[0], comp.izq, sc, 'A');
     let pos1 = null;
     if (comp.der) pos1 = dibujarUnAtomo(PS[1], comp.der, comp.der.o.zoom ? null : sc, 'B', pos0);
@@ -310,7 +310,7 @@ function dibujarAtomos(comp) {
     const pm = reglaPm(sc, m ? 70 : 84);
     regla(PS[0].x + (m ? 16 : 24), PS[0].yRegla, sc, pm, OSC() ? '#cfe3f3' : '#e8f3fb');
     // la cuenta de la carga
-    forma(`M${r.x + 18} ${r.y + (m ? 330 : 336)}H${r.x + r.w - 18}`, { s: THEME.cardEdge, sw: 1.5 });
+    forma(`M${r.x + 18} ${r.y + (m ? 330 : 298)}H${r.x + r.w - 18}`, { s: THEME.cardEdge, sw: 1.5 });
     dibujarCuentas(comp);
 }
 function dibujarSinB(P) {
@@ -373,12 +373,12 @@ function dibujarUnAtomo(P, it, sc, lado, otro) {
     // rótulo de las capas internas
     if (e.nm > 1 && !m && S.modo !== 'ae') {
         const rc = Math.max(6, e.r[e.nm - 1] * sc), x = cx + rc * 0.7, y = cy + rc * 0.7, col = NIV[e.nm - 1];
-        forma(`M${x} ${y}L${cx + 74} ${cy + 92}`, { s: col, sw: 1.6 });
+        forma(`M${x} ${y}L${cx + 74} ${cy + 76}`, { s: col, sw: 1.6 });
         circ_(x, y, 2.6, { f: col });
         const n = internos(e);
-        T(cx + 80, cy + 112, n + ' e⁻ internos', { fs: 15, w: 600, c: col, a: 'middle', sys: true, borde: '#0b2236', bw: 4 });
+        T(cx + 80, cy + 94, n + ' e⁻ internos', { fs: 15, w: 600, c: col, a: 'middle', sys: true, borde: '#0b2236', bw: 4 });
     }
-    if (o.fuera && !m) etiqueta(cx, cy + Rf - 42, o.fuera.n + 's: nivel nuevo, más lejos', NIV[o.fuera.n], 'middle', 15);
+    if (o.fuera && !m) etiqueta(cx, cy + Rf - 36, o.fuera.n + 's: nivel nuevo, más lejos', NIV[o.fuera.n], 'middle', 15);
     if (o.fuera && m) etiqueta(cx, cy + Math.min(P.Rlim + 4, 86), 'nivel nuevo', NIV[o.fuera.n], 'middle', 12);
     return { pos, R, cx, cy };
 }
@@ -465,13 +465,13 @@ function cuentasDe(comp) {
 function dibujarCuentas(comp) {
     const cs = cuentasDe(comp), m = LAY.movil, r = LAY.at;
     const Zmax = Math.max(...cs.filter(Boolean).map(c => c.Z));
-    clave(r.x + 18, r.y + (m ? 352 : 357), m);
+    clave(r.x + 18, r.y + (m ? 352 : 320), m);
     if (!m) {
-        const u = 262 / Zmax;
-        cs.forEach((c, i) => { if (c) cuenta(r.x + i * 300 + 18, r.y + 366, u, c, null); });
+        const u = 134 / Zmax;
+        cs.forEach((c, i) => { if (c) cuenta(r.x + i * 300 + 18, r.y + 330, u, c, null); });
     } else {
-        const u = 296 / Zmax;
-        cs.forEach((c, i) => { if (c) cuenta(r.x + 16, r.y + 404 + i * 86, u, c, (i === 0 ? comp.izq.cab.sym : comp.der.cab.sym) + ' · electrón ' + c.sb); });
+        const u = 206 / Zmax;
+        cs.forEach((c, i) => { if (c) cuenta(r.x + 16, r.y + 410 + i * 116, u, c, (i === 0 ? comp.izq.cab.sym : comp.der.cab.sym) + ' · electrón ' + c.sb); });
     }
 }
 // Tres maneras de tapar (reglas de Slater): la clave, una sola vez para los dos átomos
@@ -503,46 +503,35 @@ function clave(x, y, m) {
 // La cuenta de un átomo: barra de protones; debajo, lo que tapan los electrones agrupado en
 // las tres clases, cada grupo con su cuenta («8 · 0,85»), y el hueco que queda: Z_ef
 function cuenta(x, y, u, c, etq) {
-    const k = K(), { partes, S: Sl, zef } = slater(c.Z, c.c, c.sb), m = LAY.movil, h = m ? 16 : 18, fs = m ? 12 : 15;
-    if (etq) { T(x, y - 8, etq, { fs: m ? 12.5 : 15, w: 700, c: k.txt }); }
-    // protones
-    const wP = c.Z * u, colZ = OSC() ? CO.ZEF : '#b4472f';
-    rect_(x, y, wP, h, 4, { f: CO.NUC, s: INK, sw: 1.4 });
-    const tP = c.Z + (c.Z === 1 ? ' protón' : ' protones');
-    const anP = ancho(tP, fs, 700, true);
-    if (anP + 12 < wP) T(x + 7, y + h - (m ? 3.5 : 4), tP, { fs, w: 700, c: '#4a130b', sys: true });
-    else T(x + wP + 6, y + h - (m ? 3.5 : 4), tP, { fs, w: 700, c: k.nuc, sys: true });
-    // grupos que tapan
+    const k = K(), { partes, zef } = slater(c.Z, c.c, c.sb), m = LAY.movil, fs = m ? 12 : 15;
+    const h = m ? 11 : 12, paso = m ? 17 : 19, colZ = OSC() ? CO.ZEF : '#b4472f';
+    if (etq) { T(x, y - 6, etq, { fs: m ? 12.5 : 15, w: 700, c: k.txt }); y += 4; }
+    const wP = c.Z * u, xL = x + (m ? 216 : 144), xR = x + (m ? 338 : 270);        // columna de las cuentas, alineada
+    const fila = (i) => y + i * paso;
+    // fila 0: protones
+    rect_(x, fila(0), wP, h, 3, { f: CO.NUC, s: INK, sw: 1.2 });
+    T(xL, fila(0) + h - 1, 'protones', { fs, w: 700, c: k.nuc, sys: true });
+    T(xR, fila(0) + h - 1, String(c.Z), { fs, w: 700, c: k.nuc, a: 'end', sys: true });
+    // una fila por grupo, en cascada
     const tipoDe = (p) => p.tipo === 'mismo' ? 'mismo' : p.k === 0.85 ? 'debajo' : 'dentro';
-    const grupos = [];
+    let xx = x, i = 1;
     ['dentro', 'debajo', 'mismo'].forEach(tp => {
         const ps = partes.filter(p => tipoDe(p) === tp); if (!ps.length) return;
-        const n = ps.reduce((a, p) => a + p.cnt, 0), kk = ps[0].k;
-        grupos.push({ tp, n, k: kk, v: n * kk });
+        const n = ps.reduce((a, p) => a + p.cnt, 0), kk = ps[0].k, v = n * kk, w = Math.max(2, v * u);
+        forma(`M${xx} ${fila(i - 1) + h}V${fila(i)}`, { s: k.mut, sw: 1, so: 0.5, dash: [2, 2] });
+        muestraTapa(xx, fila(i), w, h, tp);
+        const colT = OSC() ? TAPA[tp].col : k.txt;
+        T(xL, fila(i) + h - 1, '− ' + n + ' · ' + nz(kk), { fs, w: 700, c: colT, sys: true });
+        T(xR, fila(i) + h - 1, nz(v), { fs, w: 700, c: colT, a: 'end', sys: true });
+        xx += w; i++;
     });
-    const y2 = y + h + 5;
-    let xx = x;
-    const rot = [];
-    grupos.forEach(g => {
-        const w = Math.max(2, g.v * u);
-        muestraTapa(xx + 0.5, y2, w - 1, h, g.tp);
-        rot.push({ cx: xx + w / 2, t: g.n + ' · ' + nz(g.k), col: OSC() ? TAPA[g.tp].col : k.txt, tp: g.tp });
-        xx += w;
-    });
+    // última fila: lo que queda sin tapar
     const xe = x + wP;
-    if (xe - xx > 2) rect_(xx + 1, y2, xe - xx - 2, h, 4, { f: rgba(CO.ZEF, 0.16), s: colZ, sw: 2, dash: [4, 3] });
-    // rótulos debajo, sin pisarse
-    const yR = y2 + h + (m ? 15 : 18);
-    rot.push({ cx: (xx + xe) / 2, zef: true });
-    let fin = x - 4;
-    rot.forEach(q => {
-        const w = q.zef ? ancho('Zef = ' + nz(zef), fs, 700, true) : ancho(q.t, fs, 700, true);
-        let x0 = Math.max(q.cx - w / 2, fin + 8);
-        if (q.zef) x0 = Math.min(Math.max(x0, q.cx - w / 2), x + (m ? 338 : 274) - w);
-        if (q.zef) Zef(x0, yR, ' = ' + nz(zef), { fs, w: 700, c: colZ });
-        else T(x0, yR, q.t, { fs, w: 700, c: q.col, sys: true });
-        fin = x0 + w;
-    });
+    forma(`M${xx} ${fila(i - 1) + h}V${fila(i)}`, { s: k.mut, sw: 1, so: 0.5, dash: [2, 2] });
+    if (xe - xx > 1) rect_(xx, fila(i), xe - xx, h, 3, { f: rgba(CO.ZEF, 0.3), s: colZ, sw: 1.8, dash: [3, 2] });
+    forma(`M${xL} ${fila(i) - 3}H${xR}`, { s: colZ, sw: 1.4 });
+    Zef(xL, fila(i) + h - 1, '', { fs, w: 700, c: colZ });
+    T(xR, fila(i) + h - 1, nz(zef), { fs, w: 700, c: colZ, a: 'end', sys: true });
 }
 
 // ═════════ TARJETA CENTRAL ═════════
