@@ -310,7 +310,7 @@ function dibujarAtomos(comp) {
     const pm = reglaPm(sc, m ? 70 : 84);
     regla(PS[0].x + (m ? 16 : 24), PS[0].yRegla, sc, pm, OSC() ? '#cfe3f3' : '#e8f3fb');
     // la cuenta de la carga
-    forma(`M${r.x + 18} ${r.y + (m ? 340 : 346) - 8}H${r.x + r.w - 18}`, { s: THEME.cardEdge, sw: 1.5 });
+    forma(`M${r.x + 18} ${r.y + (m ? 330 : 336)}H${r.x + r.w - 18}`, { s: THEME.cardEdge, sw: 1.5 });
     dibujarCuentas(comp);
 }
 function dibujarSinB(P) {
@@ -465,43 +465,84 @@ function cuentasDe(comp) {
 function dibujarCuentas(comp) {
     const cs = cuentasDe(comp), m = LAY.movil, r = LAY.at;
     const Zmax = Math.max(...cs.filter(Boolean).map(c => c.Z));
+    clave(r.x + 18, r.y + (m ? 352 : 357), m);
     if (!m) {
-        const u = 172 / Zmax;
-        cs.forEach((c, i) => { if (c) cuenta(r.x + i * 300 + 18, r.y + 346, 88, u, c, null); });
-        if (!cs[1]) T(r.x + 450, r.y + 384, comp.izq.o.zoom ? '' : '', { fs: 15 });
+        const u = 262 / Zmax;
+        cs.forEach((c, i) => { if (c) cuenta(r.x + i * 300 + 18, r.y + 366, u, c, null); });
     } else {
-        const u = 244 / Zmax;
-        cs.forEach((c, i) => { if (c) cuenta(r.x + 14, r.y + 356 + i * 116, 92, u, c, i === 0 ? comp.izq.cab.sym : comp.der.cab.sym); });
+        const u = 296 / Zmax;
+        cs.forEach((c, i) => { if (c) cuenta(r.x + 16, r.y + 404 + i * 86, u, c, (i === 0 ? comp.izq.cab.sym : comp.der.cab.sym) + ' · electrón ' + c.sb); });
     }
 }
-function cuenta(x, y1, lw, u, c, etq) {
-    const k = K(), { partes, zef } = slater(c.Z, c.c, c.sb), m = LAY.movil, h = m ? 18 : 20, y2 = y1 + h + 6, x0 = x + lw;
-    const fsL = m ? 12 : 15;
-    if (etq) T(x, y1 - 6, etq + ' · electrón ' + c.sb, { fs: fsL, w: 700, c: k.txt });
-    T(x, y1 + 15 + (etq ? 8 : 0), 'protones', { fs: fsL, w: 600, c: k.nuc, sys: true });
-    const yy1 = y1 + (etq ? 8 : 0), yy2 = y2 + (etq ? 8 : 0);
-    T(x, yy2 + 15, 'apantallan', { fs: fsL, w: 600, c: k.e, sys: true });
-    const fino = u < 4;
-    if (fino) rect_(x0, yy1, c.Z * u, h, 3, { f: CO.NUC, s: INK, sw: 1.4 });
-    else for (let i = 0; i < c.Z; i++) rect_(x0 + i * u + 0.6, yy1, u - 1.2, h, 3, { f: CO.NUC, s: INK, sw: 1.4 });
-    if (fino) for (let i = 10; i < c.Z; i += 10) forma(`M${x0 + i * u} ${yy1 + 3}V${yy1 + h - 3}`, { s: INK, sw: 1, so: 0.5 });
-    let xx = x0;
-    partes.forEach(p => {
-        const mismo = p.tipo === 'mismo';
-        const pinta = (wx, w) => {
-            if (mismo) {
-                rect_(wx + 0.6, yy2, Math.max(1, w - 1.2), h, 3, { f: OSC() ? '#0e2b45' : '#d8e6f2', s: NIV[p.n] === '#f4f1de' ? '#c9b98a' : NIV[p.n], sw: 1.8 });
-                recortar(R(wx + 0.6, yy2, Math.max(1, w - 1.2), h, 3), () => { for (let s = -h; s < w + h; s += 6) forma(`M${wx + s} ${yy2 + h}L${wx + s + h} ${yy2}`, { s: NIV[p.n] === '#f4f1de' ? '#c9b98a' : NIV[p.n], sw: 2.2, so: 0.85 }); });
-            } else rect_(wx + 0.6, yy2, Math.max(1, w - 1.2), h, 3, { f: NIV[p.n], s: INK, sw: 1.4 });
-        };
-        if (fino || p.k * u < 3) { pinta(xx, p.k * u * p.cnt); xx += p.k * u * p.cnt; }
-        else for (let i = 0; i < p.cnt; i++) { pinta(xx, p.k * u); xx += p.k * u; }
+// Tres maneras de tapar (reglas de Slater): la clave, una sola vez para los dos átomos
+const TAPA = {
+    dentro: { col: '#a9c1d6', txt: '1: más dentro' },
+    debajo: { col: '#ffd166', txt: '0,85: nivel n − 1' },
+    mismo: { col: '#7fd6ff', txt: '0,35: su nivel n' },
+};
+function muestraTapa(x, y, w, h, tipo) {
+    const t = TAPA[tipo];
+    if (tipo === 'mismo') {
+        rect_(x, y, w, h, 3, { f: OSC() ? '#0e2b45' : '#d8e6f2', s: t.col, sw: 1.8 });
+        recortar(R(x, y, w, h, 3), () => { for (let s = -h; s < w + h; s += 6) forma(`M${x + s} ${y + h}L${x + s + h} ${y}`, { s: t.col, sw: 2.2, so: 0.9 }); });
+    } else rect_(x, y, w, h, 3, { f: t.col, s: INK, sw: 1.4 });
+}
+function clave(x, y, m) {
+    const k = K(), fs = m ? 12 : 15;
+    let xx = x;
+    T(xx, y, 'Cada e⁻ tapa', { fs, w: 700, c: k.txt, sys: true });
+    xx += ancho('Cada e⁻ tapa', fs, 700, true) + (m ? 8 : 12);
+    ['dentro', 'debajo', 'mismo'].forEach((tp, i) => {
+        if (m && i === 1) { xx = x; y += 18; }
+        muestraTapa(xx, y - (m ? 10 : 12), m ? 16 : 20, m ? 11 : 14, tp);
+        xx += (m ? 20 : 26);
+        T(xx, y, TAPA[tp].txt, { fs, w: 600, c: k.mut, sys: true });
+        xx += ancho(TAPA[tp].txt, fs, 600, true) + (m ? 12 : 16);
     });
-    const xe = x0 + c.Z * u;
-    if (xe - xx > 2) rect_(xx + 1, yy2, xe - xx - 2, h, 4, { f: rgba(CO.ZEF, 0.16), s: OSC() ? CO.ZEF : '#b4472f', sw: 2, dash: [4, 3] });
-    forma(`M${xx + 1} ${yy2 + h + 6}v5H${xe - 1}v-5`, { s: OSC() ? CO.ZEF : '#b4472f', sw: 2 });
-    const xm = Math.min(Math.max((xx + xe) / 2, x0 + 40), x0 + (m ? 244 : 172) - 30);
-    Zef(xm, yy2 + h + (m ? 22 : 25), ' = ' + nz(zef), { fs: m ? 14 : 17, w: 700, a: 'middle', c: OSC() ? CO.ZEF : '#b4472f' });
+}
+// La cuenta de un átomo: barra de protones; debajo, lo que tapan los electrones agrupado en
+// las tres clases, cada grupo con su cuenta («8 · 0,85»), y el hueco que queda: Z_ef
+function cuenta(x, y, u, c, etq) {
+    const k = K(), { partes, S: Sl, zef } = slater(c.Z, c.c, c.sb), m = LAY.movil, h = m ? 16 : 18, fs = m ? 12 : 15;
+    if (etq) { T(x, y - 8, etq, { fs: m ? 12.5 : 15, w: 700, c: k.txt }); }
+    // protones
+    const wP = c.Z * u, colZ = OSC() ? CO.ZEF : '#b4472f';
+    rect_(x, y, wP, h, 4, { f: CO.NUC, s: INK, sw: 1.4 });
+    const tP = c.Z + (c.Z === 1 ? ' protón' : ' protones');
+    const anP = ancho(tP, fs, 700, true);
+    if (anP + 12 < wP) T(x + 7, y + h - (m ? 3.5 : 4), tP, { fs, w: 700, c: '#4a130b', sys: true });
+    else T(x + wP + 6, y + h - (m ? 3.5 : 4), tP, { fs, w: 700, c: k.nuc, sys: true });
+    // grupos que tapan
+    const tipoDe = (p) => p.tipo === 'mismo' ? 'mismo' : p.k === 0.85 ? 'debajo' : 'dentro';
+    const grupos = [];
+    ['dentro', 'debajo', 'mismo'].forEach(tp => {
+        const ps = partes.filter(p => tipoDe(p) === tp); if (!ps.length) return;
+        const n = ps.reduce((a, p) => a + p.cnt, 0), kk = ps[0].k;
+        grupos.push({ tp, n, k: kk, v: n * kk });
+    });
+    const y2 = y + h + 5;
+    let xx = x;
+    const rot = [];
+    grupos.forEach(g => {
+        const w = Math.max(2, g.v * u);
+        muestraTapa(xx + 0.5, y2, w - 1, h, g.tp);
+        rot.push({ cx: xx + w / 2, t: g.n + ' · ' + nz(g.k), col: OSC() ? TAPA[g.tp].col : k.txt, tp: g.tp });
+        xx += w;
+    });
+    const xe = x + wP;
+    if (xe - xx > 2) rect_(xx + 1, y2, xe - xx - 2, h, 4, { f: rgba(CO.ZEF, 0.16), s: colZ, sw: 2, dash: [4, 3] });
+    // rótulos debajo, sin pisarse
+    const yR = y2 + h + (m ? 15 : 18);
+    rot.push({ cx: (xx + xe) / 2, zef: true });
+    let fin = x - 4;
+    rot.forEach(q => {
+        const w = q.zef ? ancho('Zef = ' + nz(zef), fs, 700, true) : ancho(q.t, fs, 700, true);
+        let x0 = Math.max(q.cx - w / 2, fin + 8);
+        if (q.zef) x0 = Math.min(Math.max(x0, q.cx - w / 2), x + (m ? 338 : 274) - w);
+        if (q.zef) Zef(x0, yR, ' = ' + nz(zef), { fs, w: 700, c: colZ });
+        else T(x0, yR, q.t, { fs, w: 700, c: q.col, sys: true });
+        fin = x0 + w;
+    });
 }
 
 // ═════════ TARJETA CENTRAL ═════════
@@ -809,7 +850,7 @@ function estado() {
         const a = datos(A);
         if (!b) return est('ELECTRÓN MÁS EXTERNO', AZ, `El electrón más externo ${delN(A)} está en el nivel ${a.n} (${a.sb}). De sus ${A} protones, los electrones de dentro tapan ${nz(a.S)}: siente una carga de ${nz(a.zef)} y la nube llega a ${nf(RADIO[A - 1])} pm.`, [SIM[A - 1]], [['protones', A], ['apantallan', nz(a.S), 'e'], ['Z ef', nz(a.zef), 'z'], ['nivel n', a.n], ['radio (pm)', nf(RADIO[A - 1]), 'c']]);
         const B = b.Z, bb = datos(B), [X, Y, dx, dy] = B > A ? [B, A, bb, a] : [A, B, a, bb];
-        const filas = [['protones', A, B, '+' + (B - A)], ['apantallan', nz(a.S), nz(bb.S), dif(a.S, bb.S), 'e'], ['Z ef', nz(a.zef), nz(bb.zef), dif(a.zef, bb.zef), 'z'], ['nivel n', a.n, bb.n, bb.n === a.n ? 'igual' : '+' + (bb.n - a.n)], ['radio (pm)', nf(RADIO[A - 1]), nf(RADIO[B - 1]), pct(RADIO[A - 1], RADIO[B - 1]), 'c']];
+        const filas = [['protones', A, B, '+' + (B - A)], ['apantallan', nz(a.S), nz(bb.S), dif(a.S, bb.S), 'e'], ['Z ef', nz(a.zef), nz(bb.zef), dif(a.zef, bb.zef), 'z'], ['nivel n', a.n, bb.n, bb.n === a.n ? 'igual' : (bb.n > a.n ? '+' : '−') + Math.abs(bb.n - a.n)], ['radio (pm)', nf(RADIO[A - 1]), nf(RADIO[B - 1]), pct(RADIO[A - 1], RADIO[B - 1]), 'c']];
         filas[0][3] = (B - A > 0 ? '+' : '−') + Math.abs(B - A);
         if (S.cmp === 'grupo') {
             const dInt = internos(dx.e) - internos(dy.e);
@@ -870,7 +911,7 @@ function estado() {
             return est('ELECTRÓN EXTERNO', AZ, `El ${a.sb} ${delN(A)} está a ${nf(RADIO[A - 1])} pm del núcleo y siente una carga de ${nz(a.zef)}: arrancarlo cuesta ${nf(Math.round(EI[A - 1]))} kJ/mol. ${extra}`, [SIM[A - 1]], [['protones', A], ['apantallan', nz(a.S), 'e'], ['Z ef', nz(a.zef), 'z'], ['nivel n', a.n], ['radio (pm)', nf(RADIO[A - 1])], ['EI (kJ/mol)', nf(Math.round(EI[A - 1])), 'c']]);
         }
         const B = b.Z, bb = datos(B), [X, Y, dx, dy] = B > A ? [B, A, bb, a] : [A, B, a, bb];
-        const filas = [['protones', A, B, (B > A ? '+' : '−') + Math.abs(B - A)], ['apantallan', nz(a.S), nz(bb.S), dif(a.S, bb.S), 'e'], ['Z ef', nz(a.zef), nz(bb.zef), dif(a.zef, bb.zef), 'z'], ['nivel n', a.n, bb.n, bb.n === a.n ? 'igual' : '+' + (bb.n - a.n)], ['radio (pm)', nf(RADIO[A - 1]), nf(RADIO[B - 1]), pct(RADIO[A - 1], RADIO[B - 1])], ['EI (kJ/mol)', nf(Math.round(EI[A - 1])), nf(Math.round(EI[B - 1])), pct(EI[A - 1], EI[B - 1]), 'c']];
+        const filas = [['protones', A, B, (B > A ? '+' : '−') + Math.abs(B - A)], ['apantallan', nz(a.S), nz(bb.S), dif(a.S, bb.S), 'e'], ['Z ef', nz(a.zef), nz(bb.zef), dif(a.zef, bb.zef), 'z'], ['nivel n', a.n, bb.n, bb.n === a.n ? 'igual' : (bb.n > a.n ? '+' : '−') + Math.abs(bb.n - a.n)], ['radio (pm)', nf(RADIO[A - 1]), nf(RADIO[B - 1]), pct(RADIO[A - 1], RADIO[B - 1])], ['EI (kJ/mol)', nf(Math.round(EI[A - 1])), nf(Math.round(EI[B - 1])), pct(EI[A - 1], EI[B - 1]), 'c']];
         const cols = [SIM[A - 1], SIM[B - 1]];
         if (S.cmp === 'periodo') {
             if (excepcionEI(X)) {
@@ -933,7 +974,7 @@ function estado() {
     }
     const B = b.Z, bb = datos(B), enB = EN[B - 1], [X, Y, dx, dy] = B > A ? [B, A, bb, a] : [A, B, a, bb];
     const fEN = (v) => v == null ? '—' : nf(v, 2);
-    const filas = [['protones', A, B, (B > A ? '+' : '−') + Math.abs(B - A)], ['apantallan', nz(a.S), nz(bb.S), dif(a.S, bb.S), 'e'], ['Z ef', nz(a.zef), nz(bb.zef), dif(a.zef, bb.zef), 'z'], ['nivel n', a.n, bb.n, bb.n === a.n ? 'igual' : '+' + (bb.n - a.n)], ['radio (pm)', nf(RADIO[A - 1]), nf(RADIO[B - 1]), pct(RADIO[A - 1], RADIO[B - 1])], ['Pauling', fEN(enA), fEN(enB), enA != null && enB != null ? pct(enA, enB) : '', 'c']];
+    const filas = [['protones', A, B, (B > A ? '+' : '−') + Math.abs(B - A)], ['apantallan', nz(a.S), nz(bb.S), dif(a.S, bb.S), 'e'], ['Z ef', nz(a.zef), nz(bb.zef), dif(a.zef, bb.zef), 'z'], ['nivel n', a.n, bb.n, bb.n === a.n ? 'igual' : (bb.n > a.n ? '+' : '−') + Math.abs(bb.n - a.n)], ['radio (pm)', nf(RADIO[A - 1]), nf(RADIO[B - 1]), pct(RADIO[A - 1], RADIO[B - 1])], ['Pauling', fEN(enA), fEN(enB), enA != null && enB != null ? pct(enA, enB) : '', 'c']];
     const cols = [SIM[A - 1], SIM[B - 1]];
     if (enA == null || enB == null) return est('GAS NOBLE · SIN VALOR', AZ, sinV(enA == null ? A : B) + ' (El kriptón y el xenón sí forman algunos compuestos y tienen valor).', cols, filas);
     const eX = EN[X - 1], eY = EN[Y - 1];
@@ -1074,7 +1115,7 @@ function dibujarGrafica() {
     for (let v = 0; v <= G.y1 + 1e-9; v += G.dy) { forma(`M${L} ${Y(v)}H${Rr}`, { s: THEME.paperGrid, sw: 1 }); T(L - 6, Y(v) + 5, nf(v), { fs: m ? 12 : 15, a: 'end', c: ink, sys: true }); }
     if (G.ud) T(L - 6, Tp - 12, G.ud, { fs: m ? 12 : 15, w: 600, a: 'end', c: ink, sys: true });
     const ticks = zmax === 36 ? [1, 10, 18, 36] : [1, 18, 36, 54, 86];
-    T((X(ticks[ticks.length - 2]) + X(ticks[ticks.length - 1])) / 2, Bt + 21, 'Z (número atómico)', { fs: m ? 12 : 15, w: 600, a: 'middle', c: ink, sys: true });
+    T((X(ticks[ticks.length - 2]) + X(ticks[ticks.length - 1])) / 2, Bt + 21, zmax === 36 ? 'Z (número atómico)' : 'Z', { fs: m ? 12 : 15, w: 600, a: 'middle', c: ink, sys: true });
     ticks.forEach(z => T(X(z), Bt + 21, String(z), { fs: m ? 12 : 15, a: 'middle', c: ink, sys: true }));
     const azul = temaActual() === 'contraste' ? '#00ffff' : '#2f6fb8', rp = m ? 2.6 : (zmax > 36 ? 3 : 3.6);
     if (G.ion) {
