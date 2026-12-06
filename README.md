@@ -1,0 +1,1 @@
+# simulacion-propiedades-periodicas
