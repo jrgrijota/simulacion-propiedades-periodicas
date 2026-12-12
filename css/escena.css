@@ -8,6 +8,7 @@
 
 /* ── Cabecera: cinco propiedades ── */
 .barra-sup .modos .carril-btn { padding: 0 14px; }
+html[lang="eu"] .barra-sup .modos .carril-btn { padding: 0 7px; font-size: .93em; }   /* en euskera los nombres son más largos */
 
 /* ── Fila de contexto: comparar con · frase · acción ── */
 body .barra-sus { min-height: 54px; gap: 10px 12px; flex-wrap: wrap; }

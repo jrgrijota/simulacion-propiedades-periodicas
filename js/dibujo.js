@@ -54,7 +54,7 @@ const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${
 const nf = (v, d = 0) => {
     const s = Math.abs(v).toFixed(d).split('.');
     s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-    return (v < 0 ? '−' : '') + s.join(',');
+    return (v < 0 ? '−' : '') + s.join(i18n.lang === 'en' ? '.' : ',');
 };
 // Número con los decimales justos (2,2 · 4,15 · 10,7)
 const nz = (v) => { const r = Math.round(v * 100) / 100; return nf(r, Number.isInteger(r) ? 0 : (Math.round(r * 10) === r * 10 ? 1 : 2)); };
@@ -109,7 +109,7 @@ function selloPapel(x, y, t, sub, t0, m) {
     return w;
 }
 // Z_ef con subíndice
-function Zef(x, y, resto, o) { return Tsub(x, y, [['Z'], ['ef', true], [resto || '']], o); }
+function Zef(x, y, resto, o) { return Tsub(x, y, [['Z'], [i18n.t('ef'), true], [resto || '']], o); }
 
 // ═════════ ÁTOMO POR DENTRO ═════════
 // Electrón: bola azul con brillo; hueco: círculo discontinuo; sel: halo cian
@@ -193,7 +193,7 @@ function cabezaLectura(x, y, v, ud, col = CO.txt, w = 118) {
 }
 function franjaLibre(x, y, w, corto) {
     rect_(x, y, w, 34, 10, { f: 'rgba(127,214,255,.16)', s: '#7fd6ff', so: 0.5, sw: 1.4, dash: [5, 4] });
-    T(x + 12, y + 22, corto ? 'E = 0' : 'E = 0 · electrón libre', { fs: 15, w: 600, c: '#bfe8ff', sys: true });
+    T(x + 12, y + 22, corto ? 'E = 0' : i18n.t("E = 0 · electrón libre"), { fs: 15, w: 600, c: '#bfe8ff', sys: true });
 }
 
 // ═════════ TABLA PERIÓDICA QUE COLOREA LA PROPIEDAD ═════════
