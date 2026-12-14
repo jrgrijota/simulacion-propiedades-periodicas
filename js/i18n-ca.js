@@ -39,6 +39,7 @@ window.I18N_CA = {
   "Cerrar": "Tanca",
   "E = 0 · electrón libre": "E = 0 · electró lliure",
   " siguiente": " següent",
+  " anterior": " anterior",
   "sin ion": "sense ió",
   "a escala, salvo el núcleo · los puntos no son órbitas": "a escala, tret del nucli · els punts no són òrbites",
   "su átomo": "el seu àtom",
