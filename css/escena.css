@@ -1,0 +1,93 @@
+/* ════════════════════════════════════════════════════
+   ESCENA PROPIA DE «PROPIEDADES PERIÓDICAS»
+   Lo común (cabecera, carril, botones, paneles, retos, mandos sobre el
+   lienzo, móvil) está en css/escena-comun.css, que se carga antes.
+════════════════════════════════════════════════════ */
+[hidden] { display: none !important; }
+.solo-movil-b { display: none !important; }
+
+/* ── Cabecera: cinco propiedades ── */
+.barra-sup .modos .carril-btn { padding: 0 14px; }
+html[lang="eu"] .barra-sup .modos .carril-btn { padding: 0 7px; font-size: .93em; }   /* en euskera los nombres son más largos */
+
+/* ── Fila de contexto: comparar con · frase · acción ── */
+body .barra-sus { min-height: 54px; gap: 10px 12px; flex-wrap: wrap; }
+.barra-sus .barra-sus-label { font-weight: 600; }
+.comparar .carril-btn { padding: 0 14px; min-width: 96px; justify-content: center; }
+.comparar .carril-btn:disabled { opacity: .4; cursor: default; }
+body .barra-sus .sus-info { margin: 0 0 0 6px; font-size: .95rem; line-height: 1.25; min-width: 150px; flex: 1 1 300px; }
+body .barra-sus .sus-info strong { font-weight: 600; font-size: 1.02rem; color: var(--title); }
+body .barra-sus .sus-info em { font-style: normal; font-size: .9rem; color: var(--muted); }
+.acciones-sim { display: flex; gap: 12px; margin-left: auto; }
+.acciones-sim .boton-accion { min-width: 244px; color: var(--accent) !important; font-size: 1.02rem; }
+.acciones-sim .boton-accion:disabled { opacity: .45; cursor: default; }
+.boton-accion.activo { background: #3a3410 !important; border-color: #ffd84a !important; color: #ffd84a !important; }
+body.theme-light .boton-accion.activo, body.theme-marca .boton-accion.activo { background: #fff4c2 !important; color: #6b4a00 !important; border-color: #b88a00 !important; }
+body.theme-contrast .boton-accion.activo { background: #000 !important; color: #ffff00 !important; border-color: #ffff00 !important; }
+
+/* ── Tabla y niveles: botones invisibles sobre el lienzo ── */
+.rejilla, .niveles-ei { position: absolute; pointer-events: none; }
+.rejilla .celda, .niveles-ei .nivel-btn {
+    position: absolute; pointer-events: auto; padding: 0; margin: 0; border: 0; border-radius: calc(var(--u) * 6);
+    background: transparent; cursor: pointer; color: transparent; font-size: 1px;
+}
+.rejilla .celda:hover, .niveles-ei .nivel-btn:hover { background: rgba(255, 255, 255, .12); }
+.rejilla .celda:focus-visible, .niveles-ei .nivel-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+body.theme-light .rejilla .celda:hover, body.theme-marca .rejilla .celda:hover { background: rgba(7, 26, 43, .08); }
+
+/* ── Ampliar la gráfica ── */
+.boton-zoom {
+    position: absolute; display: inline-flex; align-items: center; justify-content: center;
+    padding: 0; border-radius: calc(var(--u) * 8);
+    border: 1.5px solid #6f8aa1; background: #eef5fb; color: #24323f;
+    font: 700 calc(var(--u) * var(--l16)) system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 0 rgba(7, 26, 43, .35);
+}
+.boton-zoom:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.boton-zoom[aria-pressed="true"] { background: #ffd84a; border-color: #8a6a00; }
+body.theme-contrast .boton-zoom { background: #000; color: #fff; border-color: #ffff00; }
+
+/* ── Cómo leer: Piensa y comprueba ── */
+.panel-ayuda .piensa h3 { margin: 0 0 6px; font-size: 1rem; }
+.panel-ayuda .piensa details { margin: 6px 0; }
+.panel-ayuda .piensa summary { cursor: pointer; font-weight: 600; }
+.panel-ayuda .piensa p { margin: 6px 0 4px 16px; }
+
+/* ── Sello simulaciencia.es girado en vertical (lo coloca js/escena.js) ── */
+.sc-sello.sc-vertical { transform-origin: 50% 50%; }
+
+body:not(.theme-contrast):not(.theme-marca) #canvas-container { padding: 0; }
+body:not(.theme-contrast):not(.theme-marca) .barra-sup .theme-btn { width: 40px; height: 40px; border-width: 1.5px; box-shadow: 0 3px 0 var(--boton-sombra); }
+body:not(.theme-contrast):not(.theme-marca) .barra-sup .theme-panel { top: 50px; right: 0; bottom: auto; }
+
+@media (max-width: 1300px) and (min-width: 761px) {
+    .barra-sup .modos .carril-btn { padding: 0 9px; }
+    .acciones-sim .boton-accion { min-width: 0; }
+}
+
+/* ── Móvil ── */
+@media (max-width: 760px) {
+    .barra-sup { grid-template-columns: 1fr auto; }
+    .barra-sup .modos { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; overflow-x: auto; scrollbar-width: none; }
+    .barra-sup .modos .carril-btn { flex: 1 0 auto; justify-content: center; padding: 0 9px; font-size: .9rem; }
+    .marca-sim h1 { font-size: 1.12rem; }
+    .barra-sup #btn-ayuda, .barra-sup #btn-retos, .barra-sup #btn-enlace { position: absolute; width: 1px; height: 1px; min-width: 0; padding: 0; overflow: hidden; opacity: 0; pointer-events: none; }
+    .solo-movil-b { display: inline-flex !important; }
+    body .barra-sus { flex-wrap: wrap; min-height: 0; gap: 10px 8px; }
+    .barra-sus .barra-sus-label { display: none; }
+    .barra-sus .carril.comparar { flex: 1 1 100%; display: flex; }
+    .barra-sus .comparar .carril-btn { flex: 1; min-width: 0; padding: 0 4px; }
+    body .barra-sus .sus-info { flex: 1 1 100%; margin: 0; font-size: .85rem; }
+    body .barra-sus .sus-info strong { font-size: .9rem; }
+    .acciones-sim { flex: 1 1 100%; gap: 6px; margin: 0; flex-wrap: nowrap; }
+    .acciones-sim .boton-accion { flex: 1; min-width: 0; }
+    .acciones-sim .boton-redondo { min-width: 40px; width: 40px; padding: 0; }
+}
+@media (max-width: 760px) {
+    .barra-sup .modos { flex-wrap: wrap; height: auto; overflow: visible; border-radius: 22px; row-gap: 2px; }
+    .barra-sup .modos .carril-btn { flex: 1 0 30%; }
+}
+/* Tema SimulaCiencia: su letra es más ancha; que el título no choque con las propiedades */
+@media (min-width: 761px) {
+    body.theme-marca .marca-sim h1 { font-size: 1.45rem; white-space: nowrap; }
+    body.theme-marca .barra-sup .modos .carril-btn { padding: 0 10px; }
+}
