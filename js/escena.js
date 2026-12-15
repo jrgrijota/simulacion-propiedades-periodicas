@@ -60,6 +60,7 @@ const GRAM = {
     va: { del: (n, f) => (_voc(n) ? "de l'" : f ? 'de la ' : 'del ') + n, el: (n, f) => (_voc(n) ? "l'" : f ? 'la ' : 'el ') + n, al: (n, f) => (_voc(n) ? "a l'" : f ? 'a la ' : 'al ') + n, en: (n, f) => (_voc(n) ? "en l'" : f ? 'en la ' : 'en el ') + n },
     eu: { del: (n) => _euArt(n) + 'ren', el: (n) => _euArt(n), al: (n) => _euArt(n) + 'ri', en: (n) => _euIne(n) },
     gl: { del: (n, f) => (f ? 'da ' : 'do ') + n, el: (n, f) => (f ? 'a ' : 'o ') + n, al: (n, f) => (f ? 'á ' : 'ao ') + n, en: (n, f) => (f ? 'na ' : 'no ') + n },
+    pt: { del: (n, f) => (f ? 'da ' : 'do ') + n, el: (n, f) => (f ? 'a ' : 'o ') + n, al: (n, f) => (f ? 'à ' : 'ao ') + n, en: (n, f) => (f ? 'na ' : 'no ') + n },
 }[i18n.lang] ;
 const delN = (Z) => GRAM.del(nombre(Z), FEM(Z));
 const elN = (Z) => GRAM.el(nombre(Z), FEM(Z));
@@ -68,7 +69,7 @@ const alN = (Z) => GRAM.al(nombre(Z), FEM(Z));
 const enN = (Z) => GRAM.en(nombre(Z), FEM(Z));
 const EnN = (Z) => cap(enN(Z));
 // Ordinal corto: 1.º · 1st · 1r · 1. · 1.º
-const ord = (n) => ({ en: n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'), ca: n + (['', 'r', 'n', 'r', 't'][n] || 'è'), va: n + (['', 'r', 'n', 'r', 't'][n] || 'è'), eu: n + '.' }[i18n.lang] || n + '.º');
+const ord = (n) => ({ en: n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'), ca: n + (['', 'r', 'n', 'r', 't'][n] || 'è'), va: n + (['', 'r', 'n', 'r', 't'][n] || 'è'), eu: n + '.', pt: n + 'º' }[i18n.lang] || n + '.º');
 const ANIONES = { 7: 'nitruro', 8: 'óxido', 9: 'fluoruro', 16: 'sulfuro', 17: 'cloruro', 34: 'seleniuro', 35: 'bromuro', 52: 'telururo', 53: 'yoduro' };
 const simIon = (Z, q) => SIM[Z - 1] + cargaTxt(q);
 const nomIon = (Z, q) => q < 0 ? i18n.t(ANIONES[Z] || 'anión') : i18n.t('ion {0}', { 0: nombre(Z) });
