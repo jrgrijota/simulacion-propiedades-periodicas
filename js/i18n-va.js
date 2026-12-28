@@ -453,5 +453,7 @@ window.I18N_VA = {
   "ayuda-12": "Els electrons que s'afegixen al llarg del període van al mateix nivell (el 3) i es tapen molt poc entre si (0,35 cadascun). Cada protó nou atrau més del que tapa l'electró nou: Z<sub>ef</sub> puja de 2,2 a 6,1 i el nivell 3 s'encongix.",
   "ayuda-13": "Els 8 protons de més queden tapats gairebé del tot pels 8 electrons del nivell 3, que són per dins: Z<sub>ef</sub> és 2,2 en tots dos. Però l'electró extern del potassi és al nivell 4, més lluny.",
   "ayuda-14": "És un nivell més a prop del nucli i el tapen molts menys electrons: Z<sub>ef</sub> = 6,85 enfront de 2,2. Comprova-ho a Ionització tocant el nivell 2p de l'escala.",
-  "Más simulaciones en simulaciencia.es": "Més simulacions a simulaciencia.es"
+  "Más simulaciones en simulaciencia.es": "Més simulacions a simulaciencia.es",
+  "Qué se ve": "Què es veu",
+  "Ocultar": "Amaga"
 };

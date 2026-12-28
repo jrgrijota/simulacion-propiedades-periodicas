@@ -459,5 +459,7 @@ window.I18N_PT = {
   "ayuda-13": "Os 8 prótons a mais são blindados quase por completo pelos 8 elétrons do nível 3, que estão mais dentro: Z<sub>ef</sub> é 2,2 nos dois. Mas o elétron externo do potássio está no nível 4, mais longe.",
   "ayuda-14": "Está um nível mais perto do núcleo e muito menos elétrons o blindam: Z<sub>ef</sub> = 6,85 contra 2,2. Verifique em Ionização tocando no nível 2p da escada.",
   "pendiente": "pendente",
-  "Más simulaciones en simulaciencia.es": "Mais simulações em simulaciencia.es"
+  "Más simulaciones en simulaciencia.es": "Mais simulações em simulaciencia.es",
+  "Qué se ve": "O que se vê",
+  "Ocultar": "Ocultar"
 };

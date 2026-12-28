@@ -457,5 +457,7 @@ window.I18N_EN = {
   "ayuda-12": "The electrons added across the period go into the same level (level 3) and shield each other very little (0.35 each). Each new proton attracts more than the new electron shields: Z<sub>eff</sub> rises from 2.2 to 6.1 and level 3 shrinks.",
   "ayuda-13": "The 8 extra protons are shielded almost completely by the 8 electrons in level 3, which are further in: Z<sub>eff</sub> is 2.2 in both. But the outer electron of potassium is in level 4, further away.",
   "ayuda-14": "It is one level closer to the nucleus and far fewer electrons shield it: Z<sub>eff</sub> = 6.85 against 2.2. Check it in Ionisation by tapping the 2p level of the ladder.",
-  "Más simulaciones en simulaciencia.es": "More simulations at simulaciencia.es"
+  "Más simulaciones en simulaciencia.es": "More simulations at simulaciencia.es",
+  "Qué se ve": "What you see",
+  "Ocultar": "Hide"
 };
