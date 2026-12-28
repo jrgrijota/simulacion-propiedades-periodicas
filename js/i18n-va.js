@@ -455,5 +455,9 @@ window.I18N_VA = {
   "ayuda-14": "És un nivell més a prop del nucli i el tapen molts menys electrons: Z<sub>ef</sub> = 6,85 enfront de 2,2. Comprova-ho a Ionització tocant el nivell 2p de l'escala.",
   "Más simulaciones en simulaciencia.es": "Més simulacions a simulaciencia.es",
   "Qué se ve": "Què es veu",
+  "Átomos": "Àtoms",
+  "Explicación": "Explicació",
+  "Tabla": "Taula",
+  "Gráfica": "Gràfica",
   "Ocultar": "Amaga"
 };

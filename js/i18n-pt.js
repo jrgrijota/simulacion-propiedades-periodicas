@@ -461,5 +461,9 @@ window.I18N_PT = {
   "pendiente": "pendente",
   "Más simulaciones en simulaciencia.es": "Mais simulações em simulaciencia.es",
   "Qué se ve": "O que se vê",
+  "Átomos": "Átomos",
+  "Explicación": "Explicação",
+  "Tabla": "Tabela",
+  "Gráfica": "Gráfico",
   "Ocultar": "Ocultar"
 };

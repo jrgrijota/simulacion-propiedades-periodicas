@@ -459,5 +459,9 @@ window.I18N_EN = {
   "ayuda-14": "It is one level closer to the nucleus and far fewer electrons shield it: Z<sub>eff</sub> = 6.85 against 2.2. Check it in Ionisation by tapping the 2p level of the ladder.",
   "Más simulaciones en simulaciencia.es": "More simulations at simulaciencia.es",
   "Qué se ve": "What you see",
+  "Átomos": "Atoms",
+  "Explicación": "Explanation",
+  "Tabla": "Table",
+  "Gráfica": "Graph",
   "Ocultar": "Hide"
 };

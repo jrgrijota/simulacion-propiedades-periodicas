@@ -391,5 +391,9 @@ window.I18N_EU = {
   "ayuda-14": "Nukleotik maila bat hurbilago dago eta askoz elektroi gutxiagok estaltzen dute: Z<sub>ef</sub> = 6,85, 2,2ren aldean. Egiaztatu Ionizazioan, eskaileraren 2p maila ukituta.",
   "Más simulaciones en simulaciencia.es": "Simulazio gehiago simulaciencia.es webgunean",
   "Qué se ve": "Zer ikusten da",
+  "Átomos": "Atomoak",
+  "Explicación": "Azalpena",
+  "Tabla": "Taula",
+  "Gráfica": "Grafikoa",
   "Ocultar": "Ezkutatu"
 };

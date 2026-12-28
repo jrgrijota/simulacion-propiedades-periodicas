@@ -315,5 +315,9 @@ window.I18N_GL = {
   "ayuda-13": "Os 8 protóns de máis quedan tapados case de todo polos 8 electróns do nivel 3, que están por dentro: Z<sub>ef</sub> é 2,2 nos dous. Pero o electrón externo do potasio está no nivel 4, máis lonxe.",
   "ayuda-14": "Está un nivel máis preto do núcleo e tápano moitos menos electróns: Z<sub>ef</sub> = 6,85 fronte a 2,2. Compróbao en Ionización tocando o nivel 2p da escaleira.",
   "Qué se ve": "Que se ve",
+  "Átomos": "Átomos",
+  "Explicación": "Explicación",
+  "Tabla": "Táboa",
+  "Gráfica": "Gráfica",
   "Ocultar": "Agochar"
 };

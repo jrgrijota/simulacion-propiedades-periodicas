@@ -1492,3 +1492,13 @@ function colocarSello() {
         ['left', 'top', 'right', 'bottom', 'transform'].forEach(k => { a.style[k] = ''; });
     }
 }
+
+// ── Móvil girado (escena-comun v1.6) ─────────────────────────────
+// Lo principal, entero y grande; lo demás, en pestañas (rectángulos en unidades del lienzo de escritorio)
+window.LETRA_APAISADO = true;
+window.VISTAS_APAISADO = [
+    { nombre: 'Átomos', x: 0, y: 0, w: 608, h: 438 },
+    { nombre: 'Explicación', x: 608, y: 0, w: 722, h: 438 },
+    { nombre: 'Tabla', x: 0, y: 438, w: 608, h: 242 },
+    { nombre: 'Gráfica', x: 608, y: 438, w: 722, h: 242 },
+];
