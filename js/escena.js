@@ -313,7 +313,13 @@ function dibujarAtomos(comp) {
     tarjetaE(r);
     T(r.x + 20, r.y + 32, i18n.t("El átomo por dentro"), { fs: 18, w: 700, c: k.txt });
     if (m) T(r.x + 20, r.y + 54, comp.sub, { fs: 12.5, c: k.mut, sys: true });
-    else T(Math.max(r.x + 188, r.x + 32 + ancho(i18n.t("El átomo por dentro"), 18)), r.y + 32, comp.sub, { fs: 14.5, c: k.mut, sys: true });
+    else {
+        // con la letra a 15 px reales el subtítulo no cabe entero: se queda la primera parte (lo demás está en la ayuda)
+        const xs = Math.max(r.x + 188, r.x + 32 + ancho(i18n.t("El átomo por dentro"), 18)), os = { fs: 14.5, c: k.mut, sys: true };
+        let sub = comp.sub;
+        if (xs + anchoT(sub, os) > r.x + r.w - 14 && sub.includes(' · ')) sub = sub.split(' · ')[0];
+        T(xs, r.y + 32, sub, os);
+    }
     const PS = panelesAtomo(), sc = escalaAtomos(comp);
     // ventanas oscuras de los temas claros
     PS.forEach((P, i) => { if (i === 0 || comp.der) ventana(P.x + 10, r.y + (m ? 112 : 88), P.w - 20, m ? 222 : 204); });
@@ -506,8 +512,13 @@ function muestraTapa(x, y, w, h, tipo) {
 function clave(x, y, m) {
     const k = K(), fs = m ? 12 : 15;
     let xx = x;
-    T(xx, y, i18n.t("Cada e⁻ tapa"), { fs, w: 700, c: k.txt, sys: true });
-    xx += ancho(i18n.t("Cada e⁻ tapa"), fs, 700, true) + (m ? 8 : 12);
+    // con la letra a 15 px reales la clave no cabe en la tarjeta: entonces se quita el rótulo «Cada e⁻ tapa»
+    const anchoClave = ['dentro', 'debajo', 'mismo'].reduce((a, tp) => a + 26 + ancho(TAPA[tp].txt, fs, 600, true) + 16, 0);
+    const conRotulo = m || x + ancho(i18n.t("Cada e⁻ tapa"), fs, 700, true) + 12 + anchoClave <= LAY.at.x + LAY.at.w - 8;
+    if (conRotulo) {
+        T(xx, y, i18n.t("Cada e⁻ tapa"), { fs, w: 700, c: k.txt, sys: true });
+        xx += ancho(i18n.t("Cada e⁻ tapa"), fs, 700, true) + (m ? 8 : 12);
+    }
     ['dentro', 'debajo', 'mismo'].forEach((tp, i) => {
         if (m && i === 1) { xx = x; y += 18; }
         muestraTapa(xx, y - (m ? 10 : 12), m ? 16 : 20, m ? 11 : 14, tp);
@@ -537,7 +548,10 @@ function cuenta(x, y, u, c, etq) {
         forma(`M${xx} ${fila(i - 1) + h}V${fila(i)}`, { s: k.mut, sw: 1, so: 0.5, dash: [2, 2] });
         muestraTapa(xx, fila(i), w, h, tp);
         const colT = OSC() ? TAPA[tp].col : k.txt;
-        T(xL, fila(i) + h - 1, '− ' + n + ' · ' + nz(kk), { fs, w: 700, c: colT, sys: true });
+        // con la letra a 15 px reales la cuenta se junta si no cabe junto al resultado
+        const oT = { fs, w: 700, sys: true }, hueco = xR - xL - anchoT(nz(v), oT) - 8;
+        const cta = ['− ' + n + ' · ' + nz(kk), '− ' + n + '·' + nz(kk), '−' + n + '·' + nz(kk)].find(t => anchoT(t, oT) <= hueco) || ('−' + n + '·' + nz(kk));
+        T(xL, fila(i) + h - 1, cta, { fs, w: 700, c: colT, sys: true });
         T(xR, fila(i) + h - 1, nz(v), { fs, w: 700, c: colT, a: 'end', sys: true });
         xx += w; i++;
     });
@@ -550,13 +564,23 @@ function cuenta(x, y, u, c, etq) {
     T(xR, fila(i) + h - 1, nz(zef), { fs, w: 700, c: colZ, a: 'end', sys: true });
 }
 
+// Parte un texto en líneas que quepan en w, midiendo con la letra real (letra a 15 px reales)
+function partirT(s, o, w) {
+    const out = []; let l = '';
+    s.split(' ').forEach(p => { const t = l ? l + ' ' + p : p; if (l && anchoT(t, o) > w) { out.push(l); l = p; } else l = t; });
+    if (l) out.push(l); return out;
+}
 // ═════════ TARJETA CENTRAL ═════════
 function dibujarCentral(comp) {
     const r = LAY.mid, k = K();
     tarjetaE(r);
     const tit = (t, s, s2) => {
         T(r.x + 18, r.y + 32, t, { fs: 18, w: 700, c: k.txt });
-        if (s) T(r.x + 18, r.y + 52, s, { fs: 15, c: k.mut, sys: true });
+        if (s) {   // si no cabe en una línea (letra a 15 px reales), en dos
+            const os = { fs: 15, c: k.mut, sys: true };
+            if (!s2 && anchoT(s, os) > r.w - 32 && s.includes(' · ')) s.split(' · ').forEach((p, i) => T(r.x + 18, r.y + 52 + i * 19, p, os));
+            else T(r.x + 18, r.y + 52, s, os);
+        }
         if (s2) T(r.x + 18 + ancho(s, 15, 500, true) + 10, r.y + 52, s2, { fs: 15, w: 700, c: OSC() ? '#ff8a7a' : '#b4472f', sys: true });
     };
     const m = S.modo;
@@ -765,8 +789,12 @@ function cardEscaleraAE(comp) {
     col(A, CO.cyan);
     if (Bz) col(Bz, CO.B);
     const ref = AE[A - 1] != null ? A : (Bz && AE[Bz - 1] != null ? Bz : null);
-    T(r.x + 20, r.y + r.h - (m ? 44 : 58), i18n.t("se libera lo que el electrón «cae»"), { fs: 15, c: '#b5d3ec', sys: true });
-    if (ref) T(r.x + 20, r.y + r.h - (m ? 22 : 36), i18n.t("en tablas: ΔH = −{0} kJ/mol ({1})", { 0: nf(AE[ref - 1], AE[ref - 1] < 10 ? 1 : 0), 1: SIM[ref - 1] }), { fs: 15, c: '#b5d3ec', sys: true });
+    // si no caben en una línea, se parten y se apilan desde abajo
+    const oN = { fs: 15, c: '#b5d3ec', sys: true }, wN = r.w - 34;
+    const ls = partirT(i18n.t("se libera lo que el electrón «cae»"), oN, wN);
+    if (ref) ls.push(...partirT(i18n.t("en tablas: ΔH = −{0} kJ/mol ({1})", { 0: nf(AE[ref - 1], AE[ref - 1] < 10 ? 1 : 0), 1: SIM[ref - 1] }), oN, wN));
+    const yN = r.y + r.h - (ls.length > 2 ? 16 : (m ? 22 : 36)), pN = m ? 18 : 19;
+    ls.forEach((l, i) => T(r.x + 20, yN - (ls.length - 1 - i) * pN, l, oN));
 }
 // El par del enlace A–B a escala (radio covalente) y la escala de Pauling
 function cardEnlace() {
@@ -804,12 +832,15 @@ function cardEnlace() {
     [[enA, CO.cyan, 0, 'A'], [ZB !== ZA ? enB : null, CO.B, 1, 'B']].forEach(([v, col, dash]) => {
         if (v == null) return;
         forma(`M${X(v)} ${yb - 9}V${yb + 21}`, { s: col, sw: 3, dash: dash ? [4, 3] : null });
-        const dx = enB != null && enA != null && Math.abs(X(enA) - X(enB)) < 40 ? (dash ? 18 : -18) : 0;
+        const wv = anchoT('0,00', { fs: 16, w: 700 }) + 6;   // valores muy juntos: se separan lo que mide su letra
+        const dx = enB != null && enA != null && Math.abs(X(enA) - X(enB)) < wv ? ((dash ? 1 : -1) * (enB >= enA ? 1 : -1) * (wv - Math.abs(X(enA) - X(enB))) / 2) : 0;
         T(X(v) + dx, yb - 14, nf(v, 2), { fs: 16, w: 700, a: 'middle', c: col });
     });
     if (!sinVal) {
         const dd = Math.abs(enA - enB), tipo = dd < 0.05 ? i18n.t("apolar: el par queda en medio") : dd < 0.4 ? i18n.t("covalente casi apolar") : dd < 1.7 ? i18n.t("covalente polar") : i18n.t("muy polar (iónico)");
-        T(r.x + 18, r.y + r.h - 18, ZA === ZB ? SIM[ZA - 1] + '–' + SIM[ZA - 1] + ': ' + tipo : i18n.t("diferencia {0}: {1}", { 0: nf(dd, 2), 1: tipo }), { fs: 15, w: 600, c: '#eef7ff', sys: true });
+        const oD = { fs: 15, w: 600, c: '#eef7ff', sys: true };
+        const ld = partirT(ZA === ZB ? SIM[ZA - 1] + '–' + SIM[ZA - 1] + ': ' + tipo : i18n.t("diferencia {0}: {1}", { 0: nf(dd, 2), 1: tipo }), oD, r.w - 32);
+        ld.forEach((l, i) => T(r.x + 18, r.y + r.h - (ld.length > 1 ? 12 : 18) - (ld.length - 1 - i) * 18, l, oD));
     }
 }
 
@@ -995,8 +1026,10 @@ function estado() {
 function dibujarPanel(est) {
     const r = LAY.pan, k = K(), m = LAY.movil;
     tarjetaE(r, THEME.panel);
-    const x = r.x + (m ? 16 : 24), fsTag = m ? 14 : 17;
-    const tw = ancho(est.tag, fsTag) * 1.06 + 34;
+    const x = r.x + (m ? 16 : 24), maxW = r.w - 2 * (x - r.x);
+    let fsTag = m ? 14 : 17;   // si la etiqueta no cabe en la tarjeta, letra algo menor (nunca bajo el mínimo)
+    while (fsTag > 14 && anchoT(est.tag, { fs: fsTag, w: 700 }) + 30 > maxW) fsTag -= 0.5;
+    const tw = Math.min(anchoT(est.tag, { fs: fsTag, w: 700 }) * 1.06 + 34, maxW);
     grupo({ x: x + tw / 2, y: r.y + 37, s: salto(S.tagT0) }, () => {
         rect_(-tw / 2 + 3, -18 + 3, tw, 36, 18, { f: INK });
         rect_(-tw / 2, -18, tw, 36, 18, { f: est.col, s: INK, sw: 2.5 });
@@ -1011,7 +1044,16 @@ function dibujarPanel(est) {
     forma(`M${x} ${y}H${r.x + r.w - (m ? 16 : 24)}`, { s: k.sep, sw: 1.4 });
     y += m ? 24 : 30;
     const dos = est.cols.length === 2;
-    const c1 = x, c2 = x + (m ? (dos ? 150 : 210) : (dos ? 200 : 250)), c3 = x + (m ? 214 : 268), c4 = r.x + r.w - (m ? 40 : 46);
+    let c2 = x + (m ? (dos ? 150 : 210) : (dos ? 200 : 250)), c3 = x + (m ? 214 : 268);
+    const c1 = x;
+    // columna «cambio»: se corre a la izquierda si su texto más ancho se saldría de la tarjeta
+    const wC = dos ? Math.max(anchoT(i18n.t('cambio'), { fs: 15, w: 600, sys: true }), ...est.filas.map(f => anchoT(String(f[3] || ''), { fs: m ? 13 : 16, w: 700 }))) : 0;
+    const c4 = Math.min(r.x + r.w - (m ? 40 : 46), r.x + r.w - 10 - wC / 2);
+    if (dos) {   // si «cambio» se ha corrido, las columnas de valores le dejan sitio
+        const wV = Math.max(...est.filas.map(f => Math.max(anchoT(String(f[1]), { fs: m ? 14 : 17, w: 700 }), anchoT(String(f[2]), { fs: m ? 14 : 17, w: 700 }))));
+        const d = Math.max(0, c3 + wV / 2 + 12 - (c4 - wC / 2));
+        c3 -= d; c2 -= Math.max(0, c2 + wV / 2 + 12 - (c3 - wV / 2));
+    }
     T(c2, y, est.cols[0], { fs: 16, w: 700, a: 'middle', c: k.A });
     if (dos) { T(c3, y, est.cols[1], { fs: 16, w: 700, a: 'middle', c: k.B }); T(c4, y, i18n.t('cambio'), { fs: 15, w: 600, a: 'middle', c: k.mut, sys: true }); }
     y += 8;
@@ -1020,7 +1062,11 @@ function dibujarPanel(est) {
         const yy = y + (m ? 20 : 24) + i * alto, marca = dos ? f[4] : f[2];
         const colF = marca === 'z' ? (OSC() ? CO.ZEF : '#b4472f') : marca === 'c' ? k.cam : marca === 'e' ? k.fila : null;
         if (colF) rect_(x - 8, yy - (m ? 16 : 19), r.w - (m ? 16 : 32), alto - 2, 8, { f: rgba(marca === 'z' ? CO.ZEF : marca === 'c' ? CO.cam : '#6cb8ff', 0.13) });
-        if (f[0] === 'Z ef') Tsub(c1, yy, [['Z'], [i18n.t('ef'), true], [m ? '' : i18n.t(" (carga que siente)")]], { fs: fsF, w: 600, c: OSC() ? CO.ZEF : '#b4472f', sys: true });
+        if (f[0] === 'Z ef') {   // «(carga que siente)» solo si cabe antes de la primera columna
+            const oz = { fs: fsF, w: 600, c: OSC() ? CO.ZEF : '#b4472f', sys: true }, cola = i18n.t(" (carga que siente)");
+            const cabe = !m && c1 + anchoT('Zef' + cola, oz) < c2 - (dos ? 22 : 30);
+            Tsub(c1, yy, [['Z'], [i18n.t('ef'), true], [cabe ? cola : '']], oz);
+        }
         else T(c1, yy, i18n.t(f[0]), { fs: fsF, w: 600, c: k.mut, sys: true });
         T(c2, yy, String(f[1]), { fs: m ? 14 : 17, w: 700, a: 'middle', c: k.txt });
         if (dos) {
@@ -1138,10 +1184,14 @@ function dibujarGrafica() {
             const [q, rr] = ION[z], dn = rr < COV[z - 1];
             T(X(z), Y(rr) + (dn ? 20 : -10), simIon(z, q), { fs: m ? 12 : 15, w: 700, a: 'middle', c: ink, sys: true, borde: THEME.paper, bw: 4 });
         });
-        const lx = Rr - (m ? 300 : 470), ly = r.y + (m ? 50 : 21);
-        forma(`M${lx} ${ly}h22`, { s: '#6a8aa6', sw: 2, dash: [5, 4] }); T(lx + 28, ly + 5, i18n.t("átomo"), { fs: m ? 12 : 15, w: 600, c: ink, sys: true });
-        circ_(lx + (m ? 84 : 96), ly, 5, { f: '#d0574a' }); T(lx + (m ? 92 : 106), ly + 5, i18n.t("catión: encoge"), { fs: m ? 12 : 15, w: 600, c: '#a5281b', sys: true });
-        circ_(lx + (m ? 200 : 238), ly, 5, { f: azul }); T(lx + (m ? 208 : 248), ly + 5, i18n.t("anión: crece"), { fs: m ? 12 : 15, w: 600, c: temaActual() === 'contraste' ? '#00ffff' : '#1f4f8a', sys: true });
+        // leyenda medida con la letra real y pegada a la derecha, antes del botón de ampliar
+        const fl = m ? 12 : 15, oL = { fs: fl, w: 600, sys: true }, ly = r.y + (m ? 50 : 21);
+        const tA = i18n.t("átomo"), tC = i18n.t("catión: encoge"), tN = i18n.t("anión: crece");
+        const wA = 28 + anchoT(tA, oL), wC = 10 + anchoT(tC, oL), wN = 10 + anchoT(tN, oL), sep = m ? 12 : 16;
+        const lx = Rr - (m ? 4 : 34) - (wA + wC + wN + 2 * sep), xC = lx + wA + sep, xN = xC + wC + sep;
+        forma(`M${lx} ${ly}h22`, { s: '#6a8aa6', sw: 2, dash: [5, 4] }); T(lx + 28, ly + 5, tA, { fs: fl, w: 600, c: ink, sys: true });
+        circ_(xC + 4, ly, 5, { f: '#d0574a' }); T(xC + 12, ly + 5, tC, { fs: fl, w: 600, c: '#a5281b', sys: true });
+        circ_(xN + 4, ly, 5, { f: azul }); T(xN + 12, ly + 5, tN, { fs: fl, w: 600, c: temaActual() === 'contraste' ? '#00ffff' : '#1f4f8a', sys: true });
     } else {
         let d = '', pen = false;
         zs.forEach((z, i) => { const v = G.v[z - 1]; if (v == null || (i && zs[i - 1] !== z - 1 && z !== 72)) { pen = false; } if (v == null) return; d += (pen ? 'L' : 'M') + X(z).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; });
@@ -1153,7 +1203,7 @@ function dibujarGrafica() {
             const exc = G.exc && excepcionEI(z);
             circ_(X(z), Y(v), exc ? rp + 1.6 : rp, { f: exc ? CO.EXC : azul, s: INK, sw: exc ? 1.6 : 1 });
         });
-        if (G.exc) { const lx = Rr - (m ? 210 : 300), ly = r.y + (m ? 50 : 21); circ_(lx, ly, 5.2, { f: CO.EXC, s: INK, sw: 1.6 }); T(lx + 10, ly + 5, i18n.t("excepción: baja en vez de subir"), { fs: m ? 12 : 15, w: 600, c: ink, sys: true }); }
+        if (G.exc) { const tE = i18n.t("excepción: baja en vez de subir"), lx = Rr - (m ? 4 : 34) - 14 - anchoT(tE, { fs: m ? 12 : 15, w: 600, sys: true }), ly = r.y + (m ? 50 : 21); circ_(lx, ly, 5.2, { f: CO.EXC, s: INK, sw: 1.6 }); T(lx + 10, ly + 5, tE, { fs: m ? 12 : 15, w: 600, c: ink, sys: true }); }
         if (G.cruz) T(Rr - 34, r.y + (m ? 55 : 30), G.cruz, { fs: m ? 12 : 15, w: 600, a: 'end', c: ink, sys: true });
         // rótulos de algunos elementos
         const rots = { alc: [[3, -12], [11, -12], [19, -12], [37, -12], [55, -12], [2, 20], [10, 20], [18, 20], [36, 20]], nob: [[2, -12], [10, -12], [18, -12], [36, -12], [54, -12], [86, -12], [3, 22], [11, 22], [19, 22], [37, 22], [55, 22]], hal: [[9, -12], [17, -12], [35, -12], [53, -12], [1, -12]] }[G.rot] || [];
@@ -1442,3 +1492,13 @@ function colocarSello() {
         ['left', 'top', 'right', 'bottom', 'transform'].forEach(k => { a.style[k] = ''; });
     }
 }
+
+// ── Móvil girado (escena-comun v1.6) ─────────────────────────────
+// Lo principal, entero y grande; lo demás, en pestañas (rectángulos en unidades del lienzo de escritorio)
+window.LETRA_APAISADO = true;
+window.VISTAS_APAISADO = [
+    { nombre: 'Átomos', x: 0, y: 0, w: 608, h: 438 },
+    { nombre: 'Explicación', x: 608, y: 0, w: 722, h: 438 },
+    { nombre: 'Tabla', x: 0, y: 438, w: 608, h: 242 },
+    { nombre: 'Gráfica', x: 608, y: 438, w: 722, h: 242 },
+];

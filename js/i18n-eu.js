@@ -388,5 +388,12 @@ window.I18N_EU = {
   "ayuda-11": "<strong>Lantanidoak eta aktinidoak</strong> ezin dira aukeratu (H–Rn, f blokea gabe).",
   "ayuda-12": "Periodoan zehar gehitzen diren elektroiak maila berera doaz (3.era) eta oso gutxi estaltzen dute elkar (0,35 bakoitzak). Protoi berri bakoitzak elektroi berriak estaltzen duena baino gehiago erakartzen du: Z<sub>ef</sub> 2,2tik 6,1era igotzen da eta 3. maila uzkurtu egiten da.",
   "ayuda-13": "8 protoi gehigarriak ia erabat estalita geratzen dira 3. mailako 8 elektroiekin, barrurago baitaude: Z<sub>ef</sub> 2,2 da bietan. Baina potasioaren kanpoko elektroia 4. mailan dago, urrunago.",
-  "ayuda-14": "Nukleotik maila bat hurbilago dago eta askoz elektroi gutxiagok estaltzen dute: Z<sub>ef</sub> = 6,85, 2,2ren aldean. Egiaztatu Ionizazioan, eskaileraren 2p maila ukituta."
+  "ayuda-14": "Nukleotik maila bat hurbilago dago eta askoz elektroi gutxiagok estaltzen dute: Z<sub>ef</sub> = 6,85, 2,2ren aldean. Egiaztatu Ionizazioan, eskaileraren 2p maila ukituta.",
+  "Más simulaciones en simulaciencia.es": "Simulazio gehiago simulaciencia.es webgunean",
+  "Qué se ve": "Zer ikusten da",
+  "Átomos": "Atomoak",
+  "Explicación": "Azalpena",
+  "Tabla": "Taula",
+  "Gráfica": "Grafikoa",
+  "Ocultar": "Ezkutatu"
 };
