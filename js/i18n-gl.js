@@ -247,7 +247,7 @@ window.I18N_GL = {
   "<strong>Afinidad electrónica</strong>: energía liberada cuando un átomo gaseoso capta un electrón": "<strong>Afinidade electrónica</strong>: enerxía liberada cando un átomo gasoso capta un electrón",
   "va al hueco libre de menor energía; si no se libera energía, el anión no es estable": "vai ao oco libre de menor enerxía; se non se libera enerxía, o anión non é estable",
   "<strong>Electronegatividad</strong>: lo que un átomo atrae el par de electrones de un enlace": "<strong>Electronegatividade</strong>: o que un átomo atrae o par de electróns dun enlace",
-  "escala de Pauling, sin unidades · el helio, el neón, el argón y el radón no tienen valor": "escala de Pauling, sen unidades · o helio, o neón, o argón e o radón non teñen valor",
+  "escala de Pauling, sin unidades · el helio, el neón, el argón y el radón no tienen valor": "escala de Pauling, sen unidades · o helio, o neon, o argón e o radón non teñen valor",
   "← →: elemento anterior o siguiente": "← →: elemento anterior ou seguinte",
   "↑ ↓: subir o bajar en el grupo": "↑ ↓: subir ou baixar no grupo",
   "Intro: el botón de acción (recorrer, arrancar, añadir)": "Intro: o botón de acción (percorrer, arrincar, engadir)",
